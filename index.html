@@ -2,7 +2,7 @@
 <html lang="hy">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Fruvella</title>
 <link rel="preload" as="image" href="fruits/f0.png"><link rel="preload" as="image" href="fruits/f1.png"><link rel="preload" as="image" href="fruits/f2.png"><link rel="preload" as="image" href="fruits/f3.png"><link rel="preload" as="image" href="fruits/f4.png"><link rel="preload" as="image" href="fruits/f5.png">
 <link rel="preload" as="image" href="tractor.png"><link rel="preload" as="image" href="mole.png">
@@ -22,6 +22,9 @@ h1,h2{font-family:"Noto Serif Armenian",Georgia,serif;font-weight:800;line-heigh
 button{font:800 16px/1 "Noto Sans Armenian",system-ui,sans-serif;color:inherit;cursor:pointer;min-height:44px;border:0;padding:0 16px;border-radius:14px}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .wd{background:linear-gradient(180deg,#f0c27e,#cf8f48 55%,#a96a2c);border:3px solid #6e3d12;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 4px 0 #3e1d06;color:var(--brn)}
+html,body{overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+html.lock,html.lock body{overflow:hidden;height:100%}
+#gm.wrap{max-width:min(560px,calc(100dvh - 330px));min-width:min(320px,100%)}
 .wrap{max-width:560px;margin:0 auto;padding:10px max(2.5vw,8px) 24px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -171,8 +174,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #au input{display:block;width:100%;margin-top:4px;min-height:46px;border-radius:12px;border:2px solid #6e3d12;background:#fff8ea;padding:0 12px;font:600 16px "Noto Sans Armenian",system-ui,sans-serif;color:#2a1405}
 #au input:focus{outline:3px solid #ffc23d;outline-offset:1px}
 #au input.bad{border-color:#c0182c;background:#ffecec}
-.pw{position:relative;display:block}.pw input{padding-right:100px!important}
-.eye{position:absolute;right:6px;top:calc(50% + 2px);transform:translateY(-50%);min-height:34px;padding:0 10px;font-size:13px;background:rgba(74,37,8,.12);color:var(--brn);border-radius:9px}
+.pw{position:relative;display:block}.pw input{padding-right:52px!important}
+.eye{position:absolute;right:4px;top:calc(50% + 2px);transform:translateY(-50%);width:42px;height:40px;min-height:0;padding:0;display:grid;place-items:center;background:none;color:var(--brn);border-radius:9px}
+.eye svg{width:24px;height:24px}
+.eye.on svg .x{display:inline}.eye svg .x{display:none}
 .err{min-height:1.4em;color:#a3142a;font-weight:800;font-size:14px;margin:0 0 8px}
 .big{width:100%;min-height:52px;font-size:18px;background:linear-gradient(180deg,#9be35f,#4f9a2e);color:#fff;border:2px solid #245c12;box-shadow:0 4px 0 #1d4a0e;text-shadow:0 1px 1px rgba(0,0,0,.3)}
 .aunote{font-size:13px;text-align:center;margin:12px 0 0;opacity:.85}
@@ -183,16 +188,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div class="aulogo"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#masc"/></svg><h1 class="logo">Fruvella</h1><p data-i="tagline">Մրգային արկած Նռնիկի այգում</p></div>
   <div class="tabs" role="tablist"><button id="tLog" role="tab" aria-selected="true" data-i="tLog">Մուտք</button><button id="tReg" role="tab" aria-selected="false" data-i="tReg">Գրանցում</button></div>
   <form id="fLog" novalidate>
-   <label><span data-i="lId">Էլ. փոստ</span><input id="lId" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
-   <label><span data-i="pw">Գաղտնաբառ</span><span class="pw"><input id="lPw" type="password" autocomplete="current-password"><button type="button" class="eye" data-i="show">ցույց տալ</button></span></label>
+   <label><span data-i="user">Օգտանուն</span><input id="lId" autocomplete="username" inputmode="latin" pattern="[A-Za-z0-9_]*" autocapitalize="off" spellcheck="false" maxlength="15"></label>
+   <label><span data-i="pw">Գաղտնաբառ</span><span class="pw"><input id="lPw" type="password" autocomplete="current-password"><button type="button" class="eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path class="x" d="M4 3l16 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></label>
    <p class="err" id="lErr" role="alert"></p>
    <button class="big" data-i="loginBtn">Մուտք գործել</button>
   </form>
   <form id="fReg" hidden novalidate>
-   <label><span data-i="user">Օգտանուն</span><input id="rNm" autocomplete="username" maxlength="20" autocapitalize="off" spellcheck="false"></label>
-   <label><span data-i="email">Էլ. փոստ</span><input id="rEm" type="email" autocomplete="email" autocapitalize="off"></label>
-   <label><span data-i="pw">Գաղտնաբառ</span><span class="pw"><input id="rPw" type="password" autocomplete="new-password"><button type="button" class="eye" data-i="show">ցույց տալ</button></span></label>
-   <label><span data-i="pw2">Կրկնիր գաղտնաբառը</span><input id="rPw2" type="password" autocomplete="new-password"></label>
+   <label><span data-i="user">Օգտանուն</span><input id="rNm" autocomplete="username" inputmode="latin" pattern="[A-Za-z0-9_]*" maxlength="15" autocapitalize="off" spellcheck="false"></label>
+   <label><span data-i="pw">Գաղտնաբառ</span><span class="pw"><input id="rPw" type="password" autocomplete="new-password"><button type="button" class="eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path class="x" d="M4 3l16 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></label>
+   <label><span data-i="pw2">Կրկնիր գաղտնաբառը</span><span class="pw"><input id="rPw2" type="password" autocomplete="new-password"><button type="button" class="eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path class="x" d="M4 3l16 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></span></label>
    <p class="err" id="rErr" role="alert"></p>
    <button class="big" data-i="regBtn">Գրանցվել և խաղալ</button>
   </form>
@@ -359,7 +363,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 {
 const N=8,S=100/N,E='........';
-const I18N={"hy": {"help": "Ինչպես խաղալ", "out": "Ելք", "intro": "Միացրու 3 և ավելի նույն միրգ՝ տեղերով փոխելով երկու հարևան մրգեր։ Կատարիր լեվլի նպատակը, մինչև քայլերը վերջանան։", "h4": "<b>4 շարքով</b> — կիսված միրգ․ երբ այն մաքրվի, տրակտորը կանցնի ու կհնձի ամբողջ տողը կամ սյունը", "hL": "<b>L կամ T ձև</b> — ռումբ, պայթեցնում է 3×3 շրջակայքը", "h5": "<b>5 շարքով</b> — խլուրդ․ փոխիր ցանկացած մրգի հետ, և խլուրդները գետնի տակից դուրս կգան ու կուտեն այդ տեսակի բոլոր մրգերը", "hG": "<b>Խոտ</b> — մաքրիր պտուղը խոտի վրա, որ հնձվի (ծաղկավորը՝ երկու անգամ)", "hB": "<b>Բուսթերներ</b> — մուրճ, տրակտոր և խառնիչ․ քայլ չեն ծախսում", "note": "Լեվլերի հավասարակշռությունը օրինակային է, կարելի է կարգավորել։", "ok": "Հասկանալի է", "tagline": "Մրգային արկած Նռնիկի այգում", "tLog": "Մուտք", "tReg": "Գրանցում", "lId": "Էլ. փոստ", "pw": "Գաղտնաբառ", "show": "ցույց տալ", "hide": "թաքցնել", "loginBtn": "Մուտք գործել", "user": "Օգտանուն", "email": "Էլ. փոստ", "pw2": "Կրկնիր գաղտնաբառը", "regBtn": "Գրանցվել և խաղալ", "aunote": "Քո առաջընթացը պահվում է ամպում, կարող ես խաղալ ցանկացած սարքից։", "moves": "Քայլեր", "pause": "Դադար", "level": "Լեվլ {n}", "locked": ", փակ", "bHam": "Մուրճ․ հեռացնում է մեկ պտուղ", "bTr": "Տրակտոր․ հնձում է ամբողջ տողը", "bSh": "Խառնել դաշտը", "tip0": "Քաշիր պտուղը հարևանի վրա կամ հպիր երկուսին հերթով։", "tip1": "Հպիր այն պտղին, որը պետք է կոտրել։", "tip2": "Հպիր ցանկացած պտղի․ տրակտորը կհնձի ամբողջ տողը։", "map": "Քարտեզ", "again": "Կրկին", "cont": "Շարունակել", "next": "Հաջորդ", "eName": "Օգտանունը՝ 3–20 տառ, թիվ կամ _", "eTaken": "Այս օգտանունն արդեն զբաղված է", "eEmail": "Մուտքագրիր ճիշտ էլ. փոստ", "eEmailUsed": "Այս էլ. փոստով արդեն կա հաշիվ", "ePwLen": "Գաղտնաբառը պետք է լինի առնվազն 6 նիշ", "ePwMatch": "Գաղտնաբառերը չեն համընկնում", "eId": "Մուտքագրիր օգտանունդ կամ էլ. փոստը", "ePw": "Մուտքագրիր գաղտնաբառը", "eLogin": "Սխալ էլ. փոստ կամ գաղտնաբառ", "c2": "Լավ է՜", "c3": "Հիանալի՜", "c4": "Անհավանական՜", "shuffle": "Խառնում ենք…", "win": "Կեցցե՜ս", "pts": "{n} միավոր", "bonus": " (+{n} մնացած քայլերի համար)", "lose": "Քայլերը վերջացան", "loseP": "Մի քիչ էլ, և կստացվի։ Փորձիր նորից։", "grass": "խոտ", "goal": "Նպատակ՝ {n}", "lang": "Լեզու", "fruits": ["նուռ", "նարինջ", "տանձ", "խաղող", "սալոր", "կիտրոն"], "checkMail": "Գրանցումը հաջողվեց։ Հաստատիր էլ. փոստդ նամակի հղումով, հետո մուտք գործիր։", "eConfirm": "Էլ. փոստը դեռ հաստատված չէ։ Ստուգիր նամակներդ։", "eNet": "Կապի սխալ։ Փորձիր նորից։", "eSave": "Չհաջողվեց պահել առաջընթացը", "eCfg": "Supabase-ը կարգավորված չէ․ լրացրու SUPABASE_URL և SUPABASE_KEY կոդում։"}, "en": {"help": "How to play", "out": "Log out", "intro": "Match 3 or more of the same fruit by swapping two neighbours. Complete the level goal before you run out of moves.", "h4": "<b>4 in a row</b> — a split fruit: when it clears, the tractor drives through and harvests the whole row or column", "hL": "<b>L or T shape</b> — a bomb that blasts the 3×3 area around it", "h5": "<b>5 in a row</b> — a mole: swap it with any fruit and moles pop out of the ground to eat every fruit of that kind", "hG": "<b>Grass</b> — clear the fruit on top of it to mow it (flowered grass takes two)", "hB": "<b>Boosters</b> — hammer, tractor and shuffle; they don’t use a move", "note": "Level balance is a first draft and can be tuned.", "ok": "Got it", "tagline": "A fruity adventure in Nrnik’s orchard", "tLog": "Log in", "tReg": "Sign up", "lId": "Email", "pw": "Password", "show": "show", "hide": "hide", "loginBtn": "Log in", "user": "Username", "email": "Email", "pw2": "Repeat password", "regBtn": "Sign up and play", "aunote": "Your progress is saved in the cloud, so you can play on any device.", "moves": "Moves", "pause": "Pause", "level": "Level {n}", "locked": ", locked", "bHam": "Hammer: removes one fruit", "bTr": "Tractor: harvests a whole row", "bSh": "Shuffle the board", "tip0": "Drag a fruit onto its neighbour, or tap two in turn.", "tip1": "Tap the fruit you want to smash.", "tip2": "Tap any fruit — the tractor will harvest its whole row.", "map": "Map", "again": "Retry", "cont": "Continue", "next": "Next", "eName": "Username: 3–20 letters, digits or _", "eTaken": "This username is already taken", "eEmail": "Enter a valid email", "eEmailUsed": "An account with this email already exists", "ePwLen": "Password must be at least 6 characters", "ePwMatch": "Passwords do not match", "eId": "Enter your username or email", "ePw": "Enter your password", "eLogin": "Wrong email or password", "c2": "Nice!", "c3": "Great!", "c4": "Incredible!", "shuffle": "Shuffling…", "win": "Well done!", "pts": "{n} points", "bonus": " (+{n} for moves left)", "lose": "Out of moves", "loseP": "So close! Try again.", "grass": "grass", "goal": "Goal: {n}", "lang": "Language", "fruits": ["pomegranate", "orange", "pear", "grape", "plum", "lemon"], "checkMail": "Signed up! Confirm your email with the link we sent, then log in.", "eConfirm": "Your email isn’t confirmed yet. Check your inbox.", "eNet": "Connection error. Please try again.", "eSave": "Couldn’t save progress", "eCfg": "Supabase isn’t set up: fill in SUPABASE_URL and SUPABASE_KEY in the code."}, "ru": {"help": "Как играть", "out": "Выйти", "intro": "Собери 3 и более одинаковых фрукта, меняя местами два соседних. Выполни цель уровня, пока не закончились ходы.", "h4": "<b>4 в ряд</b> — разрезанный фрукт: когда он исчезает, трактор проезжает и собирает весь ряд или столбец", "hL": "<b>Форма L или T</b> — бомба, взрывает область 3×3 вокруг", "h5": "<b>5 в ряд</b> — крот: поменяй его с любым фруктом, и кроты вылезут из-под земли и съедят все фрукты этого вида", "hG": "<b>Трава</b> — убери фрукт на ней, чтобы скосить её (цветущую — дважды)", "hB": "<b>Бустеры</b> — молоток, трактор и перемешивание; ход не тратят", "note": "Баланс уровней примерный, его можно настроить.", "ok": "Понятно", "tagline": "Фруктовое приключение в саду Нрника", "tLog": "Вход", "tReg": "Регистрация", "lId": "Эл. почта", "pw": "Пароль", "show": "показать", "hide": "скрыть", "loginBtn": "Войти", "user": "Имя пользователя", "email": "Эл. почта", "pw2": "Повторите пароль", "regBtn": "Зарегистрироваться и играть", "aunote": "Твой прогресс хранится в облаке — играй с любого устройства.", "moves": "Ходы", "pause": "Пауза", "level": "Уровень {n}", "locked": ", закрыт", "bHam": "Молоток: убирает один фрукт", "bTr": "Трактор: собирает целый ряд", "bSh": "Перемешать поле", "tip0": "Перетащи фрукт на соседний или нажми на два по очереди.", "tip1": "Нажми на фрукт, который нужно разбить.", "tip2": "Нажми на любой фрукт — трактор соберёт весь ряд.", "map": "Карта", "again": "Заново", "cont": "Продолжить", "next": "Дальше", "eName": "Имя: 3–20 букв, цифр или _", "eTaken": "Это имя уже занято", "eEmail": "Введите правильный email", "eEmailUsed": "Аккаунт с этим email уже существует", "ePwLen": "Пароль должен быть не короче 6 символов", "ePwMatch": "Пароли не совпадают", "eId": "Введите имя пользователя или email", "ePw": "Введите пароль", "eLogin": "Неверный email или пароль", "c2": "Неплохо!", "c3": "Отлично!", "c4": "Невероятно!", "shuffle": "Перемешиваем…", "win": "Молодец!", "pts": "{n} очков", "bonus": " (+{n} за оставшиеся ходы)", "lose": "Ходы закончились", "loseP": "Ещё чуть-чуть! Попробуй снова.", "grass": "трава", "goal": "Цель: {n}", "lang": "Язык", "fruits": ["гранат", "апельсин", "груша", "виноград", "слива", "лимон"], "checkMail": "Готово! Подтверди email по ссылке из письма и войди.", "eConfirm": "Email ещё не подтверждён. Проверь почту.", "eNet": "Ошибка соединения. Попробуй ещё раз.", "eSave": "Не удалось сохранить прогресс", "eCfg": "Supabase не настроен: укажи SUPABASE_URL и SUPABASE_KEY в коде."}};
+const I18N={"hy": {"help": "Ինչպես խաղալ", "out": "Ելք", "intro": "Միացրու 3 և ավելի նույն միրգ՝ տեղերով փոխելով երկու հարևան մրգեր։ Կատարիր լեվլի նպատակը, մինչև քայլերը վերջանան։", "h4": "<b>4 շարքով</b> — կիսված միրգ․ երբ այն մաքրվի, տրակտորը կանցնի ու կհնձի ամբողջ տողը կամ սյունը", "hL": "<b>L կամ T ձև</b> — ռումբ, պայթեցնում է 3×3 շրջակայքը", "h5": "<b>5 շարքով</b> — խլուրդ․ փոխիր ցանկացած մրգի հետ, և խլուրդները գետնի տակից դուրս կգան ու կուտեն այդ տեսակի բոլոր մրգերը", "hG": "<b>Խոտ</b> — մաքրիր պտուղը խոտի վրա, որ հնձվի (ծաղկավորը՝ երկու անգամ)", "hB": "<b>Բուսթերներ</b> — մուրճ, տրակտոր և խառնիչ․ քայլ չեն ծախսում", "note": "Լեվլերի հավասարակշռությունը օրինակային է, կարելի է կարգավորել։", "ok": "Հասկանալի է", "tagline": "Մրգային արկած Նռնիկի այգում", "tLog": "Մուտք", "tReg": "Գրանցում", "lId": "Էլ. փոստ", "pw": "Գաղտնաբառ", "show": "ցույց տալ գաղտնաբառը", "hide": "թաքցնել գաղտնաբառը", "loginBtn": "Մուտք գործել", "user": "Օգտանուն", "email": "Էլ. փոստ", "pw2": "Կրկնիր գաղտնաբառը", "regBtn": "Գրանցվել և խաղալ", "aunote": "Քո առաջընթացը պահվում է ամպում, կարող ես խաղալ ցանկացած սարքից։", "moves": "Քայլեր", "pause": "Դադար", "level": "Լեվլ {n}", "locked": ", փակ", "bHam": "Մուրճ․ հեռացնում է մեկ պտուղ", "bTr": "Տրակտոր․ հնձում է ամբողջ տողը", "bSh": "Խառնել դաշտը", "tip0": "Քաշիր պտուղը հարևանի վրա կամ հպիր երկուսին հերթով։", "tip1": "Հպիր այն պտղին, որը պետք է կոտրել։", "tip2": "Հպիր ցանկացած պտղի․ տրակտորը կհնձի ամբողջ տողը։", "map": "Քարտեզ", "again": "Կրկին", "cont": "Շարունակել", "next": "Հաջորդ", "eName": "Օգտանունը՝ 3–15 նիշ, միայն լատինատառ (a–z), թիվ կամ _", "eTaken": "Այս օգտանունն արդեն զբաղված է", "eEmail": "Մուտքագրիր ճիշտ էլ. փոստ", "eEmailUsed": "Այս էլ. փոստով արդեն կա հաշիվ", "ePwLen": "Գաղտնաբառը պետք է լինի առնվազն 6 նիշ", "ePwMatch": "Գաղտնաբառերը չեն համընկնում", "eId": "Մուտքագրիր օգտանունդ կամ էլ. փոստը", "ePw": "Մուտքագրիր գաղտնաբառը", "eLogin": "Սխալ օգտանուն կամ գաղտնաբառ", "c2": "Լավ է՜", "c3": "Հիանալի՜", "c4": "Անհավանական՜", "shuffle": "Խառնում ենք…", "win": "Կեցցե՜ս", "pts": "{n} միավոր", "bonus": " (+{n} մնացած քայլերի համար)", "lose": "Քայլերը վերջացան", "loseP": "Մի քիչ էլ, և կստացվի։ Փորձիր նորից։", "grass": "խոտ", "goal": "Նպատակ՝ {n}", "lang": "Լեզու", "fruits": ["նուռ", "նարինջ", "տանձ", "խաղող", "սալոր", "կիտրոն"], "checkMail": "Գրանցումը հաջողվեց։ Հաստատիր էլ. փոստդ նամակի հղումով, հետո մուտք գործիր։", "eConfirm": "Էլ. փոստը դեռ հաստատված չէ։ Ստուգիր նամակներդ։", "eNet": "Կապի սխալ։ Փորձիր նորից։", "eSave": "Չհաջողվեց պահել առաջընթացը", "eCfg": "Supabase-ը կարգավորված չէ․ լրացրու SUPABASE_URL և SUPABASE_KEY կոդում։", "eCfgMail": "Supabase-ում անջատիր «Confirm email»-ը (Authentication → Email)։"}, "en": {"help": "How to play", "out": "Log out", "intro": "Match 3 or more of the same fruit by swapping two neighbours. Complete the level goal before you run out of moves.", "h4": "<b>4 in a row</b> — a split fruit: when it clears, the tractor drives through and harvests the whole row or column", "hL": "<b>L or T shape</b> — a bomb that blasts the 3×3 area around it", "h5": "<b>5 in a row</b> — a mole: swap it with any fruit and moles pop out of the ground to eat every fruit of that kind", "hG": "<b>Grass</b> — clear the fruit on top of it to mow it (flowered grass takes two)", "hB": "<b>Boosters</b> — hammer, tractor and shuffle; they don’t use a move", "note": "Level balance is a first draft and can be tuned.", "ok": "Got it", "tagline": "A fruity adventure in Nrnik’s orchard", "tLog": "Log in", "tReg": "Sign up", "lId": "Email", "pw": "Password", "show": "show password", "hide": "hide password", "loginBtn": "Log in", "user": "Username", "email": "Email", "pw2": "Repeat password", "regBtn": "Sign up and play", "aunote": "Your progress is saved in the cloud, so you can play on any device.", "moves": "Moves", "pause": "Pause", "level": "Level {n}", "locked": ", locked", "bHam": "Hammer: removes one fruit", "bTr": "Tractor: harvests a whole row", "bSh": "Shuffle the board", "tip0": "Drag a fruit onto its neighbour, or tap two in turn.", "tip1": "Tap the fruit you want to smash.", "tip2": "Tap any fruit — the tractor will harvest its whole row.", "map": "Map", "again": "Retry", "cont": "Continue", "next": "Next", "eName": "Username: 3–15 characters, English letters (a–z), digits or _ only", "eTaken": "This username is already taken", "eEmail": "Enter a valid email", "eEmailUsed": "An account with this email already exists", "ePwLen": "Password must be at least 6 characters", "ePwMatch": "Passwords do not match", "eId": "Enter your username or email", "ePw": "Enter your password", "eLogin": "Wrong username or password", "c2": "Nice!", "c3": "Great!", "c4": "Incredible!", "shuffle": "Shuffling…", "win": "Well done!", "pts": "{n} points", "bonus": " (+{n} for moves left)", "lose": "Out of moves", "loseP": "So close! Try again.", "grass": "grass", "goal": "Goal: {n}", "lang": "Language", "fruits": ["pomegranate", "orange", "pear", "grape", "plum", "lemon"], "checkMail": "Signed up! Confirm your email with the link we sent, then log in.", "eConfirm": "Your email isn’t confirmed yet. Check your inbox.", "eNet": "Connection error. Please try again.", "eSave": "Couldn’t save progress", "eCfg": "Supabase isn’t set up: fill in SUPABASE_URL and SUPABASE_KEY in the code.", "eCfgMail": "Turn off “Confirm email” in Supabase (Authentication → Email)."}, "ru": {"help": "Как играть", "out": "Выйти", "intro": "Собери 3 и более одинаковых фрукта, меняя местами два соседних. Выполни цель уровня, пока не закончились ходы.", "h4": "<b>4 в ряд</b> — разрезанный фрукт: когда он исчезает, трактор проезжает и собирает весь ряд или столбец", "hL": "<b>Форма L или T</b> — бомба, взрывает область 3×3 вокруг", "h5": "<b>5 в ряд</b> — крот: поменяй его с любым фруктом, и кроты вылезут из-под земли и съедят все фрукты этого вида", "hG": "<b>Трава</b> — убери фрукт на ней, чтобы скосить её (цветущую — дважды)", "hB": "<b>Бустеры</b> — молоток, трактор и перемешивание; ход не тратят", "note": "Баланс уровней примерный, его можно настроить.", "ok": "Понятно", "tagline": "Фруктовое приключение в саду Нрника", "tLog": "Вход", "tReg": "Регистрация", "lId": "Эл. почта", "pw": "Пароль", "show": "показать пароль", "hide": "скрыть пароль", "loginBtn": "Войти", "user": "Имя пользователя", "email": "Эл. почта", "pw2": "Повторите пароль", "regBtn": "Зарегистрироваться и играть", "aunote": "Твой прогресс хранится в облаке — играй с любого устройства.", "moves": "Ходы", "pause": "Пауза", "level": "Уровень {n}", "locked": ", закрыт", "bHam": "Молоток: убирает один фрукт", "bTr": "Трактор: собирает целый ряд", "bSh": "Перемешать поле", "tip0": "Перетащи фрукт на соседний или нажми на два по очереди.", "tip1": "Нажми на фрукт, который нужно разбить.", "tip2": "Нажми на любой фрукт — трактор соберёт весь ряд.", "map": "Карта", "again": "Заново", "cont": "Продолжить", "next": "Дальше", "eName": "Имя: 3–15 символов, только латиница (a–z), цифры или _", "eTaken": "Это имя уже занято", "eEmail": "Введите правильный email", "eEmailUsed": "Аккаунт с этим email уже существует", "ePwLen": "Пароль должен быть не короче 6 символов", "ePwMatch": "Пароли не совпадают", "eId": "Введите имя пользователя или email", "ePw": "Введите пароль", "eLogin": "Неверное имя или пароль", "c2": "Неплохо!", "c3": "Отлично!", "c4": "Невероятно!", "shuffle": "Перемешиваем…", "win": "Молодец!", "pts": "{n} очков", "bonus": " (+{n} за оставшиеся ходы)", "lose": "Ходы закончились", "loseP": "Ещё чуть-чуть! Попробуй снова.", "grass": "трава", "goal": "Цель: {n}", "lang": "Язык", "fruits": ["гранат", "апельсин", "груша", "виноград", "слива", "лимон"], "checkMail": "Готово! Подтверди email по ссылке из письма и войди.", "eConfirm": "Email ещё не подтверждён. Проверь почту.", "eNet": "Ошибка соединения. Попробуй ещё раз.", "eSave": "Не удалось сохранить прогресс", "eCfg": "Supabase не настроен: укажи SUPABASE_URL и SUPABASE_KEY в коде.", "eCfgMail": "Отключи «Confirm email» в Supabase (Authentication → Email)."}};
 const LOC={hy:'hy-AM',en:'en-US',ru:'ru-RU'};
 let LANG='hy';try{const l=localStorage.getItem('fruvella-lang');if(I18N[l])LANG=l}catch(e){}
 const T=(k,n)=>{const v=I18N[LANG][k]??I18N.hy[k];return n==null?v:String(v).replace('{n}',n)};
@@ -414,45 +418,52 @@ function showMap(){
 async function enter(user){me=user;
  const{data,error}=await sb.from('progress').select('username,stars').eq('user_id',user.id).maybeSingle();
  if(error)console.error(error);
- myName=data?.username||user.user_metadata?.username||(user.email||'').split('@')[0];
+ myName=data?.username||user.user_metadata?.username||myName||'?';
  ST=Array.isArray(data?.stars)?data.stars.slice():[];
  if(!data)await persist();
  $('uName').textContent=myName;$('au').hidden=true;showMap()}
 function busyBtn(f,on){const b=f.querySelector('.big');b.disabled=on;b.style.opacity=on?.6:1}
 function showAuth(){$('mp').hidden=true;$('gm').hidden=true;$('ov').hidden=true;$('hw').hidden=true;$('au').hidden=false;tab('log')}
-function tab(t){const r=t==='reg';$('fReg').hidden=!r;$('fLog').hidden=r;$('tReg').setAttribute('aria-selected',r);$('tLog').setAttribute('aria-selected',!r);
+function tab(t){document.querySelectorAll('.eye').forEach(b=>{b.previousElementSibling.type='password';eyeSet(b)});const r=t==='reg';$('fReg').hidden=!r;$('fLog').hidden=r;$('tReg').setAttribute('aria-selected',r);$('tLog').setAttribute('aria-selected',!r);
  $('lErr').textContent=$('rErr').textContent='';(r?$('rNm'):$('lId')).focus()}
 $('tLog').onclick=()=>tab('log');$('tReg').onclick=()=>tab('reg');
-document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,sh=i.type==='password';i.type=sh?'text':'password';b.textContent=T(sh?'hide':'show')});
+function eyeSet(b){const vis=b.previousElementSibling.type==='text';b.classList.toggle('on',vis);b.setAttribute('aria-label',T(vis?'hide':'show'));b.setAttribute('aria-pressed',vis)}
+document.querySelectorAll('.eye').forEach(b=>{eyeSet(b);b.onclick=()=>{const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';eyeSet(b)}});
 document.querySelectorAll('#au input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('bad')));
+['rNm','lId'].forEach(id=>$(id).addEventListener('input',e=>{const v=e.target.value,c=v.replace(/[^A-Za-z0-9_]/g,'');if(c!==v)e.target.value=c}));
 function bad(el,msg,E){el.classList.add('bad');E.textContent=msg;el.focus()}
+/* Supabase needs an e-mail, so each username is turned into a private, never-mailed address.
+   In Supabase turn OFF  Authentication → Email → "Confirm email". */
+const USER_DOMAIN='players.fruvella.app';
+const NAME_RE=/^[A-Za-z0-9_]{3,15}$/;
+function toEmail(name){const n=name.trim().toLowerCase();
+ const local=/^[a-z0-9_]+$/.test(n)?n:'x'+[...new TextEncoder().encode(n)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ return local+'@'+USER_DOMAIN}
 $('fReg').addEventListener('submit',async e=>{e.preventDefault();const E=$('rErr'),f=$('fReg');E.textContent='';
  if(!sb){E.textContent=T('eCfg');return}
- const nm=$('rNm').value.trim(),em=$('rEm').value.trim().toLowerCase(),pw=$('rPw').value,pw2=$('rPw2').value;
- if(!/^[\p{L}\p{N}_]{3,20}$/u.test(nm))return bad($('rNm'),T('eName'),E);
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return bad($('rEm'),T('eEmail'),E);
+ const nm=$('rNm').value.trim(),pw=$('rPw').value,pw2=$('rPw2').value;
+ if(!NAME_RE.test(nm))return bad($('rNm'),T('eName'),E);
  if(pw.length<6)return bad($('rPw'),T('ePwLen'),E);
  if(pw!==pw2)return bad($('rPw2'),T('ePwMatch'),E);
  busyBtn(f,true);
- const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{username:nm}}});
+ const{data,error}=await sb.auth.signUp({email:toEmail(nm),password:pw,options:{data:{username:nm}}});
  busyBtn(f,false);
  if(error){console.error(error);const m=(error.message||'').toLowerCase();
-  if(m.includes('registered')||m.includes('exists'))return bad($('rEm'),T('eEmailUsed'),E);
+  if(m.includes('registered')||m.includes('exists'))return bad($('rNm'),T('eTaken'),E);
   if(m.includes('password'))return bad($('rPw'),T('ePwLen'),E);
   E.textContent=T('eNet');return}
- f.reset();
- if(data.session){myName=nm;await enter(data.user)}
- else{tab('log');$('lId').value=em;$('lErr').style.color='#245c12';$('lErr').textContent=T('checkMail')}});
-$('fLog').addEventListener('submit',async e=>{e.preventDefault();const E=$('lErr'),f=$('fLog');E.textContent='';E.style.color='';
+ if(!data.session){E.textContent=T('eCfgMail');return}
+ f.reset();myName=nm;await enter(data.user)});
+$('fLog').addEventListener('submit',async e=>{e.preventDefault();const E=$('lErr'),f=$('fLog');E.textContent='';
  if(!sb){E.textContent=T('eCfg');return}
- const em=$('lId').value.trim().toLowerCase(),pw=$('lPw').value;
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return bad($('lId'),T('eEmail'),E);
+ const nm=$('lId').value.trim(),pw=$('lPw').value;
+ if(!NAME_RE.test(nm))return bad($('lId'),T('eName'),E);
  if(!pw)return bad($('lPw'),T('ePw'),E);
  busyBtn(f,true);
- const{data,error}=await sb.auth.signInWithPassword({email:em,password:pw});
+ const{data,error}=await sb.auth.signInWithPassword({email:toEmail(nm),password:pw});
  busyBtn(f,false);
  if(error){console.error(error);const m=(error.message||'').toLowerCase();$('lPw').value='';
-  if(m.includes('confirm'))return bad($('lId'),T('eConfirm'),E);
+  if(m.includes('confirm'))return bad($('lId'),T('eCfgMail'),E);
   if(m.includes('invalid'))return bad($('lPw'),T('eLogin'),E);
   E.textContent=T('eNet');return}
  f.reset();await enter(data.user)});
@@ -460,12 +471,16 @@ function applyLang(){document.documentElement.lang=LANG;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
  document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=T(e.dataset.ih));
  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.ia)));
- document.querySelectorAll('.eye').forEach(b=>{b.textContent=T(b.previousElementSibling.type==='password'?'show':'hide')});
+ document.querySelectorAll('.eye').forEach(eyeSet);
  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));
  if(!$('mp').hidden)showMap();
  if(!$('gm').hidden&&L){$('ttl').textContent=T('level',li+1);hud();setAim(aim)}}
 document.querySelectorAll('.langs').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;
  LANG=b.dataset.l;try{localStorage.setItem('fruvella-lang',LANG)}catch(_){}applyLang()}));
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+new MutationObserver(()=>document.documentElement.classList.toggle('lock',!$('gm').hidden)).observe($('gm'),{attributes:true,attributeFilter:['hidden']});
 $('bOut').onclick=async()=>{if(sb)await sb.auth.signOut();me=null;ST=[];showAuth()};
 $('bHelp').onclick=()=>{$('hw').hidden=false;$('bHwOk').focus()};$('bHwOk').onclick=()=>{$('hw').hidden=true};
 $('lvl').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)start(+b.dataset.i)});
