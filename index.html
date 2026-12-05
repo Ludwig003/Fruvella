@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Fruvella</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2f7d22">
 <link rel="preload" as="image" href="fruits/f0.png"><link rel="preload" as="image" href="fruits/f1.png"><link rel="preload" as="image" href="fruits/f2.png"><link rel="preload" as="image" href="fruits/f3.png"><link rel="preload" as="image" href="fruits/f4.png"><link rel="preload" as="image" href="fruits/f5.png">
 <link rel="preload" as="image" href="tractor.png"><link rel="preload" as="image" href="mole.png">
 <link rel="preload" as="image" href="map.jpg">
@@ -91,7 +94,8 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 @keyframes bob{50%{transform:translateX(-50%) scaleY(.96)}}
 @keyframes cheer{30%{transform:translateX(-50%) translateY(-26px) rotate(-8deg)}60%{transform:translateX(-50%) translateY(0) scaleY(.9)}}
 #mp .sub{color:var(--mut);margin:0 0 14px;text-align:center}
-.mtop{position:fixed;top:10px;left:10px;z-index:10;display:flex;align-items:center;gap:6px;padding:3px 18px 3px 6px;border-radius:20px;white-space:nowrap}
+.mtop{position:fixed;top:10px;left:10px;z-index:10;margin:0;line-height:0}
+.mtop img{width:clamp(132px,34vw,190px);height:auto;border-radius:16px;border:3px solid #6e3d12;box-shadow:0 4px 0 #3e1d06,0 8px 16px rgba(0,0,0,.3)}
 .mtop svg{width:44px;height:44px;flex:none}
 .logo{font-family:"Fredoka","Noto Sans Armenian",system-ui,sans-serif;font-weight:700;letter-spacing:.5px;color:#fff;text-shadow:0 3px 0 #a3142a,0 5px 0 #5a0410,0 8px 14px rgba(0,0,0,.35)}
 .mtop .logo{font-size:30px}
@@ -102,7 +106,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .langs{display:flex;gap:3px;background:rgba(74,37,8,.18);border-radius:12px;padding:3px;width:fit-content;margin:0 auto 6px}
 .langs button{min-height:36px;padding:0 12px;font-size:14px;border-radius:9px;background:none;color:var(--brn)}
 .langs button[aria-pressed=true]{background:#fff3dc;box-shadow:0 2px 0 #6e3d12}
-.lsw{position:fixed;top:66px;left:10px;z-index:10;border-radius:14px;padding:2px}
+.lsw{position:fixed;top:calc(clamp(132px,34vw,190px) * .62 + 24px);left:10px;z-index:10;border-radius:14px;padding:2px}
 .lsw .langs{margin:0;background:none}
 .modal{position:fixed;inset:0;background:rgba(6,20,8,.72);display:grid;place-items:center;padding:16px;z-index:25}
 .modal[hidden]{display:none}
@@ -137,12 +141,12 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 </style>
 <main id="mp">
   <div class="map" id="lvl"></div>
-  <div class="mtop wd"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#masc"/></svg><h1 class="logo">Fruvella</h1></div>
+  <h1 class="mtop"><img src="logo-sign.jpg" alt="Fruvella" width="480" height="297"></h1>
   <button class="hb wd" id="bHelp" data-ia="help" aria-label="Ինչպես խաղալ">?</button>
   <div class="lsw wd"><div class="langs" role="group" data-ia="lang" aria-label="Լեզու"><button data-l="hy">ՀԱՅ</button><button data-l="en">EN</button><button data-l="ru">РУ</button></div></div>
   <div class="acct wd"><span id="uName"></span><button id="bOut" data-i="out">Ելք</button></div>
 </main>
-<div id="hw" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="hwT"><div class="hwc">
+<div id="hw" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="hwT"><div class="hwc"><img src="logo-sign.jpg" alt="" style="display:block;width:min(260px,70%);height:auto;margin:10px auto 0;border-radius:16px;border:3px solid #6e3d12">
   <section class="how">
     <h2 id="hwT" data-i="help">Ինչպես խաղալ</h2>
     <p class="hint0" data-i="intro">Միացրու 3 և ավելի նույն միրգ՝ տեղերով փոխելով երկու հարևան մրգեր։ Կատարիր լեվլի նպատակը, մինչև քայլերը վերջանան։</p>
@@ -164,7 +168,9 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 #au::before{content:"";position:fixed;inset:-30px;background:#2d6a22 url(map.jpg) center/cover;filter:blur(5px) brightness(.55);z-index:-1}
 .aucard{width:min(100%,400px);border-radius:24px;padding:18px 20px 16px}
 .aulogo{display:flex;flex-direction:column;align-items:center;margin:-4px 0 12px}
-.aulogo svg{width:84px;height:84px;margin-bottom:-4px;animation:bob 2.6s ease-in-out infinite}
+.auimg{display:block;width:min(230px,58vw);height:auto;border-radius:28px;border:3px solid #6e3d12;box-shadow:0 6px 0 #3e1d06,0 12px 24px rgba(0,0,0,.3);margin:0 auto 6px;animation:lfloat 3s ease-in-out infinite}
+@keyframes lfloat{50%{transform:translateY(-6px) rotate(-1deg)}}
+.stars[hidden]{display:none}
 .aulogo .logo{font-size:clamp(40px,11vw,52px)}
 .aulogo p{margin:2px 0 0;font-weight:600;text-align:center}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(74,37,8,.18);border-radius:14px;padding:4px;margin-bottom:14px}
@@ -185,7 +191,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 <div id="au" hidden>
  <div class="aucard wd">
   <div class="langs" role="group" data-ia="lang" aria-label="Լեզու"><button data-l="hy">ՀԱՅ</button><button data-l="en">EN</button><button data-l="ru">РУ</button></div>
-  <div class="aulogo"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#masc"/></svg><h1 class="logo">Fruvella</h1><p data-i="tagline">Մրգային արկած Նռնիկի այգում</p></div>
+  <div class="aulogo"><h1 style="margin:0"><img class="auimg" src="logo.jpg" alt="Fruvella" width="640" height="640"></h1><p data-i="tagline">Մրգային արկած Նռնիկի այգում</p></div>
   <div class="tabs" role="tablist"><button id="tLog" role="tab" aria-selected="true" data-i="tLog">Մուտք</button><button id="tReg" role="tab" aria-selected="false" data-i="tReg">Գրանցում</button></div>
   <form id="fLog" novalidate>
    <label><span data-i="user">Օգտանուն</span><input id="lId" autocomplete="username" inputmode="latin" pattern="[A-Za-z0-9_]*" autocapitalize="off" spellcheck="false" maxlength="15"></label>
@@ -354,7 +360,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .acts button{flex:1 1 90px;background:#fff3dc;color:var(--brn);border:2px solid #6e3d12;box-shadow:0 3px 0 #3e1d06}
 .acts .pri{background:linear-gradient(180deg,#9be35f,#4f9a2e);color:#fff;border-color:#245c12}
 </style>
-<div id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="card wd">
+<div id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="card wd"><img src="logo-sign.jpg" alt="" style="display:block;width:150px;height:auto;margin:-6px auto 12px;border-radius:12px;border:2px solid #6e3d12">
   <h2 id="ovT"></h2><div class="stars" id="ovS"></div><p id="ovP"></p>
   <div class="acts"><button id="oMp" data-i="map">Քարտեզ</button><button id="oRe" data-i="again">Կրկին</button><button id="oGo" class="pri" data-i="cont">Շարունակել</button><button id="oNx" class="pri" data-i="next">Հաջորդ</button></div>
 </div></div>
@@ -451,7 +457,8 @@ $('fReg').addEventListener('submit',async e=>{e.preventDefault();const E=$('rErr
  if(error){console.error(error);const m=(error.message||'').toLowerCase();
   if(m.includes('registered')||m.includes('exists'))return bad($('rNm'),T('eTaken'),E);
   if(m.includes('password'))return bad($('rPw'),T('ePwLen'),E);
-  E.textContent=T('eNet');return}
+  if(error.code==='email_address_invalid'||m.includes('email address'))return E.textContent=T('eCfgMail');
+  E.textContent=T('eNet')+' ['+(error.code||error.status||'')+': '+(error.message||'')+']';return}
  if(!data.session){E.textContent=T('eCfgMail');return}
  f.reset();myName=nm;await enter(data.user)});
 $('fLog').addEventListener('submit',async e=>{e.preventDefault();const E=$('lErr'),f=$('fLog');E.textContent='';
@@ -465,7 +472,7 @@ $('fLog').addEventListener('submit',async e=>{e.preventDefault();const E=$('lErr
  if(error){console.error(error);const m=(error.message||'').toLowerCase();$('lPw').value='';
   if(m.includes('confirm'))return bad($('lId'),T('eCfgMail'),E);
   if(m.includes('invalid'))return bad($('lPw'),T('eLogin'),E);
-  E.textContent=T('eNet');return}
+  E.textContent=T('eNet')+' ['+(error.code||error.status||'')+': '+(error.message||'')+']';return}
  f.reset();await enter(data.user)});
 function applyLang(){document.documentElement.lang=LANG;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
